@@ -40,10 +40,21 @@ jobs:
             build/KickVita.vpk
             bridge/kick_bridge.py
 
-      - name: Release (tags)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Version
+        id: ver
+        run: echo "tag=$(sed -n 's/^set(APP_VERSION *"\(v[0-9.]*\)").*/\1/p' CMakeLists.txt)" >> "$GITHUB_OUTPUT"
+
+      # every push to main publishes (or refreshes) the release of the version in CMakeLists.txt
+      - name: Release
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: KickVita ${{ steps.ver.outputs.tag }}
+          body: |
+            Install `KickVita.vpk` with VitaShell on a HENkaku / Ensō Vita or PS TV.
+            `kick_bridge.py` is optional (see the README). Changes: see CHANGELOG.md.
           files: |
             build/KickVita.vpk
             bridge/kick_bridge.py
