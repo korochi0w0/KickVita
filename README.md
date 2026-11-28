@@ -1,16 +1,49 @@
-# KickVita
+<p align="center"><img src="docs/icon.png" width="128" alt="KickVita icon"></p>
 
-An unofficial [Kick](https://kick.com) client for the PlayStation Vita and PS TV. Watch live streams with the
-Vita's hardware video decoder, browse categories and live channels with preview pictures, follow channels,
-search, and read chat beside the picture. Two layouts:
+<h1 align="center">KickVita</h1>
 
-- **TV**: looks like kick.com on a computer. Top bar (Home / Browse / Following / search box), a sidebar with
-  your followed channels, rows of stream cards and category tiles, and a theater-style player with the chat in a
-  column and the channel info under the video. Made for a PS TV on a big screen (chosen automatically there).
-- **Handheld**: made for the Vita screen. Big cards and category art you can tap, swipe to scroll, a full-screen
-  player with chat floating on the side and tappable controls.
+<p align="center">
+An unofficial, fan-made <a href="https://kick.com">Kick</a> client for the PlayStation Vita and PS TV (homebrew).<br>
+Live streams with the hardware video decoder &middot; chat with emotes &middot; past broadcasts &amp; clips &middot; TV and handheld layouts
+</p>
 
-Switch any time in **Settings → Layout**.
+<p align="center">
+<a href="../../releases/latest"><img alt="Download" src="https://img.shields.io/github/v/release/Cecil2121/kickvita?label=download&color=53fc18"></a>
+<a href="../../actions/workflows/build.yml"><img alt="Build" src="https://github.com/Cecil2121/kickvita/actions/workflows/build.yml/badge.svg"></a>
+<img alt="Platform" src="https://img.shields.io/badge/platform-PS%20Vita%20%7C%20PS%20TV-blue">
+<a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-green"></a>
+</p>
+
+> KickVita is a fan-made homebrew app. It is not made, endorsed or supported by Kick.
+
+## Screenshots
+
+| TV layout (PS TV) | Handheld layout (PS Vita) |
+|---|---|
+| ![TV home](docs/screenshots/tv_home.png) | ![Handheld following](docs/screenshots/hh_following.png) |
+| ![TV player with chat and emotes](docs/screenshots/tv_watch_emotes.png) | ![Handheld player](docs/screenshots/hh_watch_osd.png) |
+| ![TV browse categories](docs/screenshots/tv_browse.png) | ![Handheld browse](docs/screenshots/hh_browse.png) |
+| ![TV channel page](docs/screenshots/tv_channel.png) | ![Handheld channel page](docs/screenshots/hh_channel.png) |
+
+<sub>Rendered from the app's own screen code with sample channels (the coloured blocks stand in for stream
+thumbnails, the faces for emotes). Real screenshots from hardware are welcome in a pull request.</sub>
+
+## Features
+
+- **Live streams** through the Vita's hardware H.264 decoder, Auto quality up to 720p60 (the Vita's smooth
+  maximum), step-down on weak Wi-Fi, automatic reconnect
+- **Two layouts**: *TV* looks like kick.com on a computer (sidebar, top bar, theater player), *Handheld* has big
+  touch-friendly cards, swipe and tap
+- **Browse** categories and top live channels, **search**, a **Following** list with go-live alerts
+- **Channel pages** with past broadcasts (VODs) and clips, with pause and seeking
+- **Chat** with emotes; **send messages and replies** after signing in (on the Vita with your phone, or through
+  the PC bridge)
+- Optional **LAN bridge** for networks where Kick blocks the console
+
+## Download
+
+Get `KickVita.vpk` from the [latest release](../../releases/latest) and install it with VitaShell
+(see *Install* below). `kick_bridge.py` is only needed if Kick blocks your Vita or you prefer signing in on a PC.
 
 ## What's new in 1.4
 
@@ -18,36 +51,7 @@ Switch any time in **Settings → Layout**.
   shows a QR code and a PIN; your phone does Kick's login once, and the Vita keeps the sign-in and sends chat
   straight to Kick's official API. The PC bridge is now optional for chat.
 
-## What's new in 1.3
-
-- **Channel pages with past broadcasts (VODs) and clips.** Press SELECT on any channel (or ✕ on an offline one).
-  Recordings play with pause (✕) and seeking (←/→ 30 seconds, ↑/↓ 5 minutes, or tap the bar).
-- **Go-live alerts**: while the app is open, you get a notice when a channel you follow goes live, even while
-  you're watching something else.
-- **Chat replies**: pick a message with ↑/↓ (or tap it), then press L to answer it.
-- **Update the bridge too** (replies need it).
-
-## What's new in 1.2
-
-- **Emotes in chat**: Kick emotes show as pictures inline (animated ones show their first frame).
-- **Chat from the Vita once you're signed in**: press L while watching (or tap the message box). You sign in
-  once on your computer with Kick's own login page, through the bridge. See *Signing in to chat* below.
-- A new fan-made icon, LiveArea and in-app logo (original art, not Kick's logo).
-
-## What's new in 1.1
-
-- **Fixed "Server answered HTTP 400" on every stream.** Kick's stream links carry a signed token and are about
-  1,000 characters long; 1.0 cut them at 768 (and the player at 512), which broke the token.
-- TV and handheld layouts, categories (Browse), preview pictures, avatars and category art.
-- Quality: **Auto** now plays 720p60, the best the Vita's decoder shows smoothly, and drops to 480p / 360p by
-  itself when the Wi-Fi can't keep up. The quality menu lists the sizes the channel really offers.
-- A stream that stops (expired link, Wi-Fi hiccup) reconnects by itself with a fresh link.
-- Touch screen support, a "Hide 18+ streams" option, and smaller fixes (pending requests no longer overwrite each
-  other, a channel tap no longer waits behind a long Following refresh).
-- **Update the bridge too**: 1.1 needs the new `kick_bridge.py` (it also carries the pictures). The Vita tells you
-  if the old one is running.
-
-> KickVita is a fan-made homebrew app. It is not made, endorsed or supported by Kick.
+Earlier versions: see [CHANGELOG.md](CHANGELOG.md).
 
 ## What you need
 

@@ -1,0 +1,46 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  vpk:
+    runs-on: ubuntu-latest
+    container: vitasdk/vitasdk:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Libraries
+        run: vdpm libvita2d libwebp freetype libpng libjpeg-turbo zlib
+
+      - name: Build
+        run: |
+          mkdir -p build && cd build
+          cmake .. -DCMAKE_BUILD_TYPE=Release
+          make -j"$(nproc)"
+
+      - name: Host tests (Kick API code)
+        run: |
+          (command -v gcc >/dev/null || apk add --no-cache gcc musl-dev || (apt-get update && apt-get install -y gcc)) >/dev/null
+          cd tests
+          gcc -I../src -I../third_party/vitaiptv -I../third_party/cjson host_test.c ../src/kick.c ../third_party/cjson/cJSON.c -lpthread -o host_test
+          ./host_test
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KickVita
+          path: |
+            build/KickVita.vpk
+            bridge/kick_bridge.py
+
+      - name: Release (tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/KickVita.vpk
+            bridge/kick_bridge.py
