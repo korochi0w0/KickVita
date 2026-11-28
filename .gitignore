@@ -1,0 +1,14 @@
+build/
+build2/
+*.vpk
+*.velf
+*.self
+*.elf
+# sign-in data and secrets must never be committed
+account.json
+kick_bridge_config.json
+kick_bridge_token.json
+tests/bridge/*.json
+tests/preview/font.bin
+tests/preview/out/
+__pycache__/

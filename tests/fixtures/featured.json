@@ -1,0 +1,5 @@
+{"current_page":1,"data":[
+ {"id":1,"slug":"stream-a","channel_id":10,"session_title":"Small stream","is_live":true,"viewer_count":120,"language":"English","categories":[{"name":"Fortnite"}],"channel":{"id":10,"slug":"smallguy","user":{"username":"SmallGuy"}}},
+ {"id":2,"slug":"stream-b","channel_id":11,"session_title":"Big stream","is_live":true,"viewer_count":55000,"categories":[{"name":"Just Chatting"}],"channel":{"id":11,"slug":"bigguy","user":{"username":"BigGuy"}}},
+ {"id":3,"session_title":"no slug at all","viewer_count":3}
+],"per_page":14,"total":2}

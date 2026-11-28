@@ -1,0 +1,5 @@
+{"status":{"error":false,"code":200},"data":{"messages":[
+ {"id":"m3","chat_id":668,"content":"newest [emote:37226:KEKW] lol","type":"message","created_at":"2026-11-27T12:00:03Z","sender":{"id":3,"username":"carol","identity":{"color":"#FF0000","badges":[]}}},
+ {"id":"m2","chat_id":668,"content":"middle","created_at":"2026-11-27T12:00:02Z","sender":{"id":2,"username":"bob","identity":{"color":"#00FF00"}}},
+ {"id":"m1","chat_id":668,"content":"oldest\nline","created_at":"2026-11-27T12:00:01Z","sender":{"id":1,"username":"alice","identity":{}}}
+]}}
